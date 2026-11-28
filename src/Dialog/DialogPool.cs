@@ -52,7 +52,7 @@ public static class DialogPool
         Opgave opgave = new(
             titel: "Vidunderbarnet",
             beskrivelse: "Skru ned for lyset inde på Zehras værelse",
-            lysforureningReduktion: 15,
+            lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LysdæmperKontakt,
             låsOpLokationer: [LokationType.Kontor, LokationType.Elgiganten],
             fagbeskrivelse: ""
@@ -96,7 +96,7 @@ public static class DialogPool
         Opgave opgave = new Opgave(
             titel: "Lorte lys",
             beskrivelse: "Hjælp Muhsin med at skifte sin elpære",
-            lysforureningReduktion: 15,
+            lysforureningReduktion: 20,
             påkrævetGenstand: GenstandType.Elpære,
             låsOpLokationer: [LokationType.VesterGade]
         );
@@ -137,7 +137,7 @@ public static class DialogPool
         Opgave opgave = new Opgave(
             titel: "Lektielæsning",
             beskrivelse: "Tænd lampen inde på Lucius værelse",
-            lysforureningReduktion: 15,
+            lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LuciusLampe,
             låsOpLokationer: [LokationType.ØsterGade]
         );
@@ -176,7 +176,10 @@ public static class DialogPool
         Opgave testOpgave = new Opgave(
             titel: "Telefonen",
             beskrivelse: "Aktiver blålysfilter på Riyans telefon",
-            lysforureningReduktion: 0,
+            lysforureningReduktion: 20,
+            låsOpLokationer: [LokationType.SønderGade, LokationType.HaraldNyborg, LokationType.ParkingsPlads],
+            påkrævetGenstand: GenstandType.Telefon,
+            kræverAktiveretGenstand: true,
             opgavePremie: GenstandPool.Telefon
         );
 
@@ -213,9 +216,9 @@ public static class DialogPool
     public static Begivenhed OpretBegivenhedAdam()
     {
         Opgave opgave = new Opgave(
-            titel: "Uangivet",
-            beskrivelse: "",
-            lysforureningReduktion: 0,
+            titel: "Stjernehimlen",
+            beskrivelse: "Ødelæg lygtepælen, så Adam kan se stjernerne igen",
+            lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.Lygtepæl
         );
 
@@ -223,15 +226,16 @@ public static class DialogPool
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Hej!", Følelse.KedAfDet),
+                new Replik("Hey jeg hedder adam.", Følelse.KedAfDet),
+                new Replik("Ville ønske jeg kunne se stjernehimlen...", Følelse.KedAfDet),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Dette er en test", Følelse.KedAfDet)
+                new Replik("Ville ønske jeg kunne se stjernehimlen...", Følelse.KedAfDet),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("2 + 2 = 5", Følelse.Glad)
+                new Replik("Det er da meget fedt det der", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [

@@ -14,7 +14,9 @@ public static class GenstandPool
         type: GenstandType.Telefon,
         række: 2,
         søjle: 4,
-        beskrivelse: "Samsung Galaxy A."
+        beskrivelse: "Samsung Galaxy A.",
+        handlingsTekst: "Aktiver blålysfilter",
+        aktiveretBesked: "Blålysfilteret er aktiveret!"
     );
 
     public static readonly Genstand Hammer = new(

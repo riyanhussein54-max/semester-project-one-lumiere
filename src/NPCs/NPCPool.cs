@@ -37,7 +37,7 @@ public static class NPCPool
 
     public static readonly NPC Adam = new NPC(
         person: NPCType.Adam,
-        række: 1,
+        række: 7,
         søjle: 1,
         begivenhed: DialogPool.OpretBegivenhedAdam()
     );

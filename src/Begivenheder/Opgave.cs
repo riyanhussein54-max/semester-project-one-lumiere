@@ -4,6 +4,7 @@ public class Opgave
         string titel,
         string beskrivelse,
         int lysforureningReduktion = 15,
+        bool kræverAktiveretGenstand = false,
         GenstandType? påkrævetGenstand = null,
         ObjektType? påkrævetObjekt = null,
         LokationType[]? låsOpLokationer = null,
@@ -14,6 +15,7 @@ public class Opgave
         Titel = titel;
         Beskrivelse = beskrivelse;
         LysforureningReduktion = lysforureningReduktion;
+        KræverAktiveretGenstand = kræverAktiveretGenstand;
         PåkrævetGenstand = påkrævetGenstand;
         PåkrævetObjekt = påkrævetObjekt;
         LåsOpLokationer = låsOpLokationer ?? [];
@@ -26,6 +28,7 @@ public class Opgave
     public string Beskrivelse { get; }
     public string Fagbeskrivelse { get; }
     public int LysforureningReduktion { get; }
+    public bool KræverAktiveretGenstand { get; }
     public bool ErFuldført { get; private set; }
     public bool LøsesVedSamtale { get; }
     public LokationType[] LåsOpLokationer { get; }
@@ -42,6 +45,15 @@ public class Opgave
             return false;
         }
 
-        return spiller.HarGenstand(PåkrævetGenstand.Value);
+        //
+        Genstand? genstand = spiller.HentRygsækIndhold()
+                .FirstOrDefault(g => g.Type == PåkrævetGenstand.Value);
+
+        if (genstand == null)
+        {
+            return false;
+        }
+
+        return !KræverAktiveretGenstand || genstand.ErAktiveret;
     }
 }

@@ -18,8 +18,8 @@ public class ObjektPool
 
     public static readonly Objekt Lygtepæl = new(
         type: ObjektType.Lygtepæl,
-        række: 1,
-        søjle: 1,
+        række: 7,
+        søjle: 0,
         opgaverGiver: NPCType.Adam,
         handlingsTekst: "Ødelæg med hammeren",
         påkrævetGenstand: GenstandType.Hammer
