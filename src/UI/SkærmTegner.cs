@@ -17,6 +17,12 @@ public class SkærmTegner
         TegnTopPanel(spilStyrer, opgaveNavn);
         Console.WriteLine();
         TegnKoordinatSystem(spilStyrer.NuværendeLokation.Gitter, spilStyrer);
+        NPC? npc = spilStyrer.HentNærliggendeNPC();
+        if (npc?.Begivenhed != null)
+        {
+            Console.WriteLine();
+            TegnBeskedBoks("Tryk på [E] eller [Enter] for at interagere");
+        }
 
         if (spilStyrer.SenestOpsamletGenstand != null)
         {
