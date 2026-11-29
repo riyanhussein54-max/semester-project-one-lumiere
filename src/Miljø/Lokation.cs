@@ -145,6 +145,7 @@ public class Lokation
             Retning.Syd => (rækker - 1, søjler / 2),
             Retning.Vest => (rækker / 2, 0),
             Retning.Øst => (rækker / 2, søjler - 1),
+            _ => (0, 0)
         };
     }
 
