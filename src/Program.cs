@@ -50,7 +50,7 @@ public class Program
                     if (npc?.Begivenhed != null)
                     {
                         Replik[] replikker = npc.Begivenhed.HentAktuelDialog(_spilStyrer);
-                        MenuTegner.VisNPCDialogMenu(npc.Navn, replikker);
+                        NPCDialogMenu.VisMenu(npc.Navn, replikker);
                         break;
                     }
                     Objekt? objekt = _spilStyrer.HentNærliggendeObjekt();
@@ -82,15 +82,15 @@ public class Program
                     SkærmTegner.SkiftMenuSynlighed();
                     break;
                 case ConsoleKey.H:
-                    MenuTegner.VisKommandoMenu();
+                    KommandoMenu.VisMenu();
                     Console.ReadKey(true);
                     break;
                 case ConsoleKey.I:
-                    MenuTegner.VisRygsækMenu(_spiller);
+                    RygsækMenu.VisMenu(_spiller);
                     Console.ReadKey(true);
                     break;
                 case ConsoleKey.O:
-                    MenuTegner.VisOpgaveMenu(_spilStyrer);
+                    OpgaveMenu.VisMenu(_spilStyrer);
                     Console.ReadKey(true);
                     break;
                 case ConsoleKey.Q:
@@ -101,7 +101,7 @@ public class Program
                     }
                     break;
                 case ConsoleKey.M:
-                    MenuTegner.VisKortMenu(_spilStyrer, _verden);
+                    KortMenu.VisMenu(_spilStyrer, _verden);
                     Console.ReadKey(true);
                     break;
                 default:
