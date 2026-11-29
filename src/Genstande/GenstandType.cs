@@ -5,5 +5,5 @@ public enum GenstandType
 {
     Elpære,
     Telefon,
-    Hammer,
+    Hammer
 }

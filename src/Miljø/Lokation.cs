@@ -54,7 +54,6 @@ public class Lokation
         {
             _genstande.Remove((r, s));
             Gitter[r, s] = FeltType.Gulv;
-
             return genstand;
         }
 

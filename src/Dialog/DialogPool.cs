@@ -4,7 +4,7 @@ public static class DialogPool
     {
         Opgave opgave = new Opgave(
             titel: "Introduktion",
-            beskrivelse: "Få redegørende information fra Ivana",
+            beskrivelse: "Få redegørende information fra Ivana.",
             lysforureningReduktion: 0,
             låsOpLokationer: [LokationType.NørreGade],
             løsesVedSamtale: true
@@ -26,7 +26,7 @@ public static class DialogPool
                 new Replik("Ellers kan du trykke [H] for at tilgå din hjælpemenu.", Følelse.Overrasket),
                 new Replik("Byen har desparat brug for din hjælp.", Følelse.KedAfDet),
                 new Replik("Du er den skarpeste ingeniør.", Følelse.Smirk),
-                new Replik("Held og lykke.", Følelse.Neutral),
+                new Replik("Held og lykke.", Følelse.Neutral)
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
@@ -36,7 +36,7 @@ public static class DialogPool
                 new Replik("Nogle rum kan være låste. For at tilgå disse, skal du løse en specifik opgave.", Følelse.Neutral),
                 new Replik("Hvis du bliver i tvivl om noget, kan du altid komme tilbage til mig. Så skal jeg nok gentage mig selv.", Følelse.KedAfDet),
                 new Replik("Ellers kan du trykke [H] for at tilgå din hjælpemenu.", Følelse.KedAfDet),
-                new Replik("Held og lykke.", Følelse.Neutral),
+                new Replik("Held og lykke.", Følelse.Neutral)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -51,7 +51,7 @@ public static class DialogPool
     {
         Opgave opgave = new(
             titel: "Vidunderbarnet",
-            beskrivelse: "Skru ned for lyset inde på Zehras værelse",
+            beskrivelse: "Skru ned for lyset inde på Zehras værelse.",
             lysforureningReduktion: 15,
             påkrævetObjekt: ObjektType.LysdæmperKontakt,
             låsOpLokationer: [LokationType.Kontor, LokationType.Elgiganten],
@@ -74,13 +74,13 @@ public static class DialogPool
             [
                 new Replik("Vil du være sød at skrue ned for lysstyrken.", Følelse.KedAfDet),
                 new Replik("Lysstyrken på mit værelse er for højt, da der både er kunstigt lys tændt.", Følelse.KedAfDet),
-                new Replik("Dæmpet lys beroliger mig, især for børn på min alder, der hurtigt kan blive overvældet af for høj lysstyrke.", Følelse.KedAfDet),
+                new Replik("Dæmpet lys beroliger mig, især for børn på min alder, der hurtigt kan blive overvældet af for høj lysstyrke.", Følelse.KedAfDet)
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
                 new Replik("TUSIND TAK DET VAR LIGE DET JEG HAVDE BRUG FOR!!!", Følelse.Glad),
                 new Replik("Ej periodddd.", Følelse.Glad),
-                new Replik("Og nu er der kun det gode naturlige lys fra vinduet tilbage.", Følelse.Glad),
+                new Replik("Og nu er der kun det gode naturlige lys fra vinduet tilbage.", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -95,7 +95,7 @@ public static class DialogPool
     {
         Opgave opgave = new Opgave(
             titel: "Lorte lys",
-            beskrivelse: "Hjælp Muhsin med at skifte sin elpære",
+            beskrivelse: "Hjælp Muhsin med at skifte sin elpære.",
             lysforureningReduktion: 15,
             påkrævetGenstand: GenstandType.Elpære,
             låsOpLokationer: [LokationType.VesterGade]
@@ -111,21 +111,21 @@ public static class DialogPool
                 new Replik("Jeg bliver helt deprimeteret at sidde herinde.", Følelse.KedAfDet),
                 new Replik("Jeg tror at lysgengivelsen på min nuværende elpære er ringe.", Følelse.KedAfDet),
                 new Replik("Jeg ku' virkelig godt trænge til en ny...", Følelse.Træt),
-                new Replik("Gad vide hvor man kan finde en ny elpære fra?", Følelse.Træt),
+                new Replik("Gad vide hvor man kan finde en ny elpære fra?", Følelse.Træt)
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
                 new Replik("Jeg har stadig brug for en ny elpære...", Følelse.Træt),
-                new Replik("Måske har de en i Elgiganten?", Følelse.KedAfDet),
+                new Replik("Måske har de en i Elgiganten?", Følelse.KedAfDet)
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
                 new Replik("Damn tak bro, den her elpære er meget bedre!", Følelse.Glad),
-                new Replik("Du får en scone som belønning.", Følelse.Glad),
+                new Replik("Du får en scone som belønning.", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
-                new Replik("Farvel", Følelse.Neutral)
+                new Replik("Farvel.", Følelse.Neutral)
             ]
         };
 
@@ -136,7 +136,7 @@ public static class DialogPool
     {
         Opgave opgave = new Opgave(
             titel: "Lektielæsning",
-            beskrivelse: "Tænd lampen inde på Lucius værelse",
+            beskrivelse: "Tænd lampen inde på Lucius værelse.",
             lysforureningReduktion: 15,
             påkrævetObjekt: ObjektType.LuciusLampe,
             låsOpLokationer: [LokationType.ØsterGade]
@@ -151,20 +151,20 @@ public static class DialogPool
                 new Replik("Jeg prøver at lave mine lektier, men jeg kan virkelig ikke koncentrere mig.", Følelse.KedAfDet),
                 new Replik("Men fuck det, back to businesses.", Følelse.KedAfDet),
                 new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Sur),
-                new Replik("Kan du hjælpe mig?", Følelse.Sur),
+                new Replik("Kan du hjælpe mig?", Følelse.Sur)
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
                 new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Sur),
-                new Replik("Kan du hjælpe mig?", Følelse.Sur),
+                new Replik("Kan du hjælpe mig?", Følelse.Sur)
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Tak bro!", Følelse.Glad),
+                new Replik("Tak bro!", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
-                new Replik("Farvel", Følelse.Neutral)
+                new Replik("Farvel.", Følelse.Neutral)
             ]
         };
 
@@ -175,7 +175,7 @@ public static class DialogPool
     {
         Opgave testOpgave = new Opgave(
             titel: "Telefonen",
-            beskrivelse: "Aktiver blålysfilter på Riyans telefon",
+            beskrivelse: "Aktiver blålysfilter på Riyans telefon.",
             lysforureningReduktion: 0,
             opgavePremie: GenstandPool.Telefon
         );
@@ -190,20 +190,20 @@ public static class DialogPool
                 new Replik("Men jeg gider ikke at give min telefon væk!", Følelse.Sur),
                 new Replik("Min mormor siger at min telefon gør at jeg ikke kan sove, men det jeg IKKE!", Følelse.Sur),
                 new Replik("Min mormor siger også at jeg ikke kan koncentrere mig, da jeg kigger for meget på min telefon.", Følelse.Sur),
-                new Replik("JEG HAR IKKE BRUG FOR HJÆLP!", Følelse.Sur),
+                new Replik("JEG HAR IKKE BRUG FOR HJÆLP!", Følelse.Sur)
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
                 new Replik("Eugh du skal hjælpe mig med min telefon...", Følelse.Sur),
-                new Replik("Men bare lad mig være!", Følelse.Sur),
+                new Replik("Men bare lad mig være!", Følelse.Sur)
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Oooo I like that.", Følelse.Sur),
+                new Replik("Oooo I like that.", Følelse.Sur)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
-                new Replik("Farvel", Følelse.Neutral)
+                new Replik("Farvel.", Følelse.Neutral)
             ]
         };
 

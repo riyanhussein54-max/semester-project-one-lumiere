@@ -49,7 +49,6 @@ public static class AfslutSpilMenu
         }
         Console.CursorVisible = true;
         Console.ResetColor();
-
         return valgteMulighed == 0;
     }
 }

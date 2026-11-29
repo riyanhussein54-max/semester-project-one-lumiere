@@ -38,9 +38,7 @@ public class Opgave
     public bool HarGenstandTilOpgave(Spiller spiller)
     {
         if (PåkrævetGenstand == null)
-        {
             return false;
-        }
 
         return spiller.HarGenstand(PåkrævetGenstand.Value);
     }

@@ -359,38 +359,5 @@ public static class MenuTegner
             └─────────────────────────────────────────────────┘
             """
         );
-
-        /*
-        if (spilStyrer.NuværendeOpgave == null)
-        {
-            Console.WriteLine(
-                """
-                ┌──────────────────── [Opgaver] ──────────────────┐
-                │                                                 │
-                │                   DINE OPGAVER                  │
-                │            Ingen aktuelle opgaver.              │
-                │                                                 │
-                ├─────────────────────────────────────────────────┤
-                │ Tryk på en valgfri knap for at fortsætte...     │
-                └─────────────────────────────────────────────────┘
-                """
-            );
-        }
-        if (spilStyrer.NuværendeOpgave != null)
-        {
-            Console.WriteLine(
-               $"""
-                ┌──────────────────── [Opgaver] ──────────────────┐
-                │                                                 │
-                │                   DINE OPGAVER                  │
-                │     {spilStyrer.NuværendeOpgave.Beskrivelse}    │
-                │                                                 │
-                ├─────────────────────────────────────────────────┤
-                │ Tryk på en valgfri knap for at fortsætte...     │
-                └─────────────────────────────────────────────────┘
-                """
-            );
-        }
-         */
     }
 }

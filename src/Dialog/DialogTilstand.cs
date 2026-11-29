@@ -6,5 +6,5 @@ public enum DialogTilstand
     EnAndenPersonsOpgaveErAktiv,
     FørOpgave,
     OpgaveAktiv,
-    OpgaveFuldført,
+    OpgaveFuldført
 }

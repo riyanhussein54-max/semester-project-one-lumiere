@@ -36,16 +36,12 @@ public class SpilStyrer
         (int nyRække, int nySøjle) = Spiller.BeregnNæstePosition(retning);
 
         if (!ErIndenForGitter(nyRække, nySøjle))
-        {
             return;
-        }
 
         // Dette er vores kollision detection, hvis feltet er en NPC, så stopper vi op
         FeltType målFelt = NuværendeLokation.Gitter[nyRække, nySøjle];
         if (målFelt == FeltType.NPC || målFelt == FeltType.Væg || målFelt == FeltType.Objekt)
-        {
             return;
-        }
 
         if (TjekOgUdførDørSkift(nyRække, nySøjle, out (int Række, int Søjle) nyDørPosition))
         {
@@ -82,9 +78,7 @@ public class SpilStyrer
             NPC? npc = NuværendeLokation.HentNPCFraKoordinat(tjekRække, tjekSøjle);
 
             if (npc != null)
-            {
                 return npc;
-            }
         }
 
         return null;
@@ -119,9 +113,7 @@ public class SpilStyrer
             Objekt? objekt = NuværendeLokation.HentObjektFraKoordinat(tjekRække, tjekSøjle);
 
             if (objekt != null)
-            {
                 return objekt;
-            }
         }
 
         return null;
@@ -139,9 +131,7 @@ public class SpilStyrer
             // type = NuværendeLokation.HentFraKoordinat(tjekRække, tjekSøjle);
 
             if (type != null)
-            {
                 return type;
-            }
         }
 
         return null;
@@ -170,9 +160,7 @@ public class SpilStyrer
     public void FuldførNuværendeOpgave()
     {
         if (NuværendeOpgave == null)
-        {
             return;
-        }
 
         foreach (LokationType lokationType in NuværendeOpgave.LåsOpLokationer)
         {

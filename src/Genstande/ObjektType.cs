@@ -2,5 +2,5 @@ public enum ObjektType
 {
     LysdæmperKontakt,
     LuciusLampe,
-    Lygtepæl,
+    Lygtepæl
 }
