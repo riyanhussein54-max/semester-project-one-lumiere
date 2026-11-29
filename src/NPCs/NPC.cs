@@ -10,7 +10,7 @@ public class NPC
         OpgaveFuldført = false;
     }
 
-    public Begivenhed Begivenhed { get; }
+    public Begivenhed? Begivenhed { get; }
     public (int række, int søjle) Position { get; set; }
     public string Navn => _person.ToString();
     public bool OpgaveFuldført { get; set; }
