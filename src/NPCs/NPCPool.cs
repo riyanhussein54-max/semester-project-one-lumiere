@@ -32,7 +32,8 @@ public static class NPCPool
         person: NPCType.Riyan,
         række: 3,
         søjle: 4,
-        begivenhed: DialogPool.OpretBegivenhedRiyan()
+        begivenhed: DialogPool.OpretBegivenhedRiyan(),
+            genstand: GenstandPool.Telefon
     );
 
     public static readonly NPC Adam = new NPC(

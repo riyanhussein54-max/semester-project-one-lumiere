@@ -104,6 +104,9 @@ public class Program
                     MenuTegner.VisKortMenu(_spilStyrer, _verden);
                     Console.ReadKey(true);
                     break;
+                /*case ConsoleKey.G:
+                    _spiller.InteragerMedNPC(NPCPool.Riyan);
+                    break;*/
                 default:
                     Console.WriteLine("Ukendt tast");
                     break;

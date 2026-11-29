@@ -36,6 +36,13 @@ public class Spiller
         _rygsæk.TilføjGenstand(genstand);
     }
 
-    public void InteragerMedNPC(NPC npc) { }
+    public void InteragerMedNPC(NPC npc)
+    {
+        if (npc.SpillerFåGenstandFraNpc != null && npc.GenstandErGivet == false)
+        {
+            SamlGenstand(npc.SpillerFåGenstandFraNpc);
+            npc.GenstandenErGivet();
+        }
+    }
     public bool LøsOpgave() => true;
 }
