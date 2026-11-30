@@ -13,7 +13,13 @@ public class Genstand
     public string Beskrivelse { get; private set; }
     public GenstandType Type { get; private set; }
     public (int række, int søjle) Position { get; set; }
-    public string Navn => Type.ToString();
+    public string Navn => Type switch
+    {
+        GenstandType.Elpære => "Glødende Elpære",
+        GenstandType.Telefon => "Gammel Telefon",
+        GenstandType.Hammer => "Stål Hammer",
+        _ => Type.ToString()
+    };
 
     public Genstand Kopier() => new Genstand(
         Type,
