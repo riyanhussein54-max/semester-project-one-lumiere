@@ -7,7 +7,7 @@ public static class DialogPool
             beskrivelse: "Få redegørende information fra Ivana",
             lysforureningReduktion: 0,
             låsOpLokationer: [LokationType.NørreGade],
-            løsesVedSamtale: true
+            løsesVedSamtale: true,
             fagbeskrivelse: "d."
         );
 
@@ -99,7 +99,7 @@ public static class DialogPool
             beskrivelse: "Hjælp Muhsin med at skifte sin elpære",
             lysforureningReduktion: 15,
             påkrævetGenstand: GenstandType.Elpære,
-            låsOpLokationer: [LokationType.VesterGade]
+            låsOpLokationer: [LokationType.VesterGade],
             fagbeskrivelse: "d."
         );
 
@@ -141,7 +141,7 @@ public static class DialogPool
             beskrivelse: "Tænd lampen inde på Lucius værelse",
             lysforureningReduktion: 15,
             påkrævetObjekt: ObjektType.LuciusLampe,
-            låsOpLokationer: [LokationType.ØsterGade]
+            låsOpLokationer: [LokationType.ØsterGade],
             fagbeskrivelse: "d."
         );
 
@@ -180,7 +180,7 @@ public static class DialogPool
             titel: "Telefonen",
             beskrivelse: "Aktiver blålysfilter på Riyans telefon",
             lysforureningReduktion: 0,
-            opgavePremie: GenstandPool.Telefon
+            opgavePremie: GenstandPool.Telefon,
             fagbeskrivelse: "d."
         );
 
@@ -220,7 +220,7 @@ public static class DialogPool
             titel: "Uangivet",
             beskrivelse: "",
             lysforureningReduktion: 0,
-            påkrævetObjekt: ObjektType.Lygtepæl
+            påkrævetObjekt: ObjektType.Lygtepæl,
             fagbeskrivelse: "d."
         );
 

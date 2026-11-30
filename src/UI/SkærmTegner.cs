@@ -51,7 +51,7 @@ public class SkærmTegner
         string tid = spilStyrer.NuværendeTid.ToString();
 
         string fagTekst = spilStyrer.NuværendeOpgave?.Fagbeskrivelse ?? "";
-        bool aktivOpgave = !string.IsNullOrWhiteSpace(fagTekst);
+        bool aktivOpgave = spilStyrer.NuværendeOpgave != null;
         
         string[] fagLinjer = fagTekst.Chunk(28).Select(c => new string(c)).ToArray();
         string FåLinje(int i) => (i >= 0 && i < fagLinjer.Length) ? fagLinjer[i] : "";
