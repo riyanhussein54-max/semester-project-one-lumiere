@@ -7,7 +7,8 @@ public static class DialogPool
             beskrivelse: "Få redegørende information fra Ivana",
             lysforureningReduktion: 0,
             låsOpLokationer: [LokationType.NørreGade],
-            løsesVedSamtale: true
+            løsesVedSamtale: true,
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -55,7 +56,7 @@ public static class DialogPool
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LysdæmperKontakt,
             låsOpLokationer: [LokationType.Kontor, LokationType.Elgiganten],
-            fagbeskrivelse: ""
+            fagbeskrivelse: "Høj lysstyrke (lux) kan overstimulere børns hjerner og påvirke koncentrationen."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -98,7 +99,8 @@ public static class DialogPool
             beskrivelse: "Hjælp Muhsin med at skifte sin elpære",
             lysforureningReduktion: 20,
             påkrævetGenstand: GenstandType.Elpære,
-            låsOpLokationer: [LokationType.VesterGade]
+            låsOpLokationer: [LokationType.VesterGade],
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -139,7 +141,8 @@ public static class DialogPool
             beskrivelse: "Tænd lampen inde på Lucius værelse",
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LuciusLampe,
-            låsOpLokationer: [LokationType.ØsterGade]
+            låsOpLokationer: [LokationType.ØsterGade],
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -180,7 +183,8 @@ public static class DialogPool
             låsOpLokationer: [LokationType.SønderGade, LokationType.HaraldNyborg, LokationType.ParkingsPlads],
             påkrævetGenstand: GenstandType.Telefon,
             kræverAktiveretGenstand: true,
-            opgavePremie: GenstandPool.Telefon
+            opgavePremie: GenstandPool.Telefon,
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> test = new()
@@ -219,7 +223,8 @@ public static class DialogPool
             titel: "Stjernehimlen",
             beskrivelse: "Ødelæg lygtepælen, så Adam kan se stjernerne igen",
             lysforureningReduktion: 20,
-            påkrævetObjekt: ObjektType.Lygtepæl
+            påkrævetObjekt: ObjektType.Lygtepæl,
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
