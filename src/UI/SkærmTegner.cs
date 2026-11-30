@@ -50,19 +50,25 @@ public class SkærmTegner
         string lokation = spilStyrer.NuværendeLokation.Navn;
         string tid = spilStyrer.NuværendeTid.ToString();
 
+        bool AktivOpgave = spilStyrer.NuværendeOpgave != null;
+
+        string fagTekst = spilStyrer.NuværendeOpgave?.FagTekst ?? "";
+        string[] fagLinjer = OpdelTekst(fagTekst, 28, 4);
+        
         TegnStatusTop();
-        Console.WriteLine("");
+        Console.WriteLine(AktivOpgave? "  ┌────────── [Fagboks] ──────────┐" : "");
         Console.Write(FormaterStatusLinje("Tid", tid));
-        Console.WriteLine("");
+        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[1],-28} │" : "");
         Console.Write(FormaterStatusLinje("Lysforurening", lys));
-        Console.WriteLine("");
+        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[2],-28} │" : "");
         Console.Write(FormaterStatusLinje("Lokation", lokation));
-        Console.WriteLine("");
+        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[3],-28} │" : "");
         Console.Write(FormaterStatusLinje("Opgave", opgaveNavn));
         Console.WriteLine("");
 
         if (_visControls)
         {
+            Console.WriteLine(AktivOpgave ? "  └──────────────────────────────┘" : "");
             Console.WriteLine(
                 $"""
                 ├──────────────────────────────────────────────────┤
@@ -74,6 +80,7 @@ public class SkærmTegner
         else
         {
             Console.WriteLine("└──────────────────────────────────────────────────┘");
+            Console.WriteLine(AktivOpgave ? "  └──────────────────────────────┘" : "");
         }
     }
 
