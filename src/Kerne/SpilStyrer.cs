@@ -135,7 +135,7 @@ public class SpilStyrer
         {
             Retning retning = retninger[i];
             (int tjekRække, int tjekSøjle) = Spiller.BeregnNæstePosition(retning);
-            T type = default;
+            T? type = default;
             // type = NuværendeLokation.HentFraKoordinat(tjekRække, tjekSøjle);
 
             if (type != null)
