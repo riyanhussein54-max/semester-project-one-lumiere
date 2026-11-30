@@ -47,10 +47,14 @@ public class Program
                 case ConsoleKey.E:
                 case ConsoleKey.Enter:
                     NPC? npc = _spilStyrer.HentNærliggendeNPC();
-                    if (npc?.Begivenhed != null)
+                    if (npc != null)
                     {
-                        Replik[] replikker = npc.Begivenhed.HentAktuelDialog(_spilStyrer);
-                        NPCDialogMenu.VisMenu(npc.Navn, replikker);
+                        _spiller.ModTagGenstandFraNpc(npc);
+                        if (npc?.Begivenhed != null)
+                        {
+                            Replik[] replikker = npc.Begivenhed.HentAktuelDialog(_spilStyrer);
+                            NPCDialogMenu.VisMenu(npc.Navn, replikker);
+                        }
                         break;
                     }
                     Objekt? objekt = _spilStyrer.HentNærliggendeObjekt();
