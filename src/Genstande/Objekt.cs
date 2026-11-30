@@ -27,7 +27,7 @@ public class Objekt
     {
         ObjektType.LysdæmperKontakt => "Lysdæmper Kontakt",
         ObjektType.LuciusLampe => "Lucius Lampe",
-        ObjektType.Lygtepæl => "Klassisk Lygtepæl",
+        ObjektType.Lygtepæl => "Lygtepæl",
         _ => Type.ToString()
     };
 

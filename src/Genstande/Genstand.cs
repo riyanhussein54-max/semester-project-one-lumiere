@@ -15,9 +15,9 @@ public class Genstand
     public (int række, int søjle) Position { get; set; }
     public string Navn => Type switch
     {
-        GenstandType.Elpære => "Glødende Elpære",
-        GenstandType.Telefon => "Gammel Telefon",
-        GenstandType.Hammer => "Stål Hammer",
+        GenstandType.Elpære => "Elpære",
+        GenstandType.Telefon => "Telefon",
+        GenstandType.Hammer => "Hammer",
         _ => Type.ToString()
     };
 
