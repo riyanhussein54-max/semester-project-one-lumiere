@@ -231,16 +231,24 @@ public static class DialogPool
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Hey jeg hedder adam.", Følelse.KedAfDet),
-                new Replik("Ville ønske jeg kunne se stjernehimlen...", Følelse.KedAfDet),
+                new Replik("Hey, jeg hedder Adam.", Følelse.Neutral),
+                new Replik("Jeg døjer med stress og imsomnia, og jeg kan ikke sove!", Følelse.KedAfDet),
+
+                new Replik("Det ville være rart at kunne se stjernehimlen, da det beroliger mig", Følelse.KedAfDet),
+                new Replik("Men den fucking gadelampe, irriterer mig.", Følelse.Sur),
+                new Replik("JEG KAN IKKE SE STJERNERNE!!! JEG BLIVER FUCKING OVERSTIMULERET", Følelse.MegetSur),
+
+                new Replik("Kan du hjælpe mig?", Følelse.KedAfDet),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Ville ønske jeg kunne se stjernehimlen...", Følelse.KedAfDet),
+                new Replik("Det ville være rart at kunne se stjernehimlen, da det beroliger mig", Følelse.KedAfDet),
+                new Replik("Men den fucking gadelampe, irriterer mig.", Følelse.KedAfDet),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Det er da meget fedt det der", Følelse.Glad)
+                new Replik("Det er da meget fedt det der, tak!", Følelse.Glad),
+                new Replik("Vi ses bro!", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
