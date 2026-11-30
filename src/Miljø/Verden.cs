@@ -131,7 +131,7 @@ public class Verden
     private void SpawnGenstande()
     {
         _lokationer[LokationType.Elgiganten].SpawnGenstand(GenstandPool.Elpære);
-        _lokationer[LokationType.IvanasHjem].SpawnGenstand(GenstandPool.Telefon);
+        // _lokationer[LokationType.IvanasHjem].SpawnGenstand(GenstandPool.Telefon);
         _lokationer[LokationType.HaraldNyborg].SpawnGenstand(GenstandPool.Hammer);
     }
 

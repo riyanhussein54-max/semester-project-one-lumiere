@@ -1,7 +1,7 @@
 public class NPC
 {
     private NPCType _person;
-    private Genstand _genstand;
+    private Genstand? _genstand;
     public NPC(NPCType person, int række, int søjle, Begivenhed? begivenhed = null, Genstand? genstand = null)
     {
         _person = person;

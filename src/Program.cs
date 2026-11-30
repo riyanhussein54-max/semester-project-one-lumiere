@@ -51,6 +51,7 @@ public class Program
                     {
                         Replik[] replikker = npc.Begivenhed.HentAktuelDialog(_spilStyrer);
                         MenuTegner.VisNPCDialogMenu(npc.Navn, replikker);
+                        _spiller.InteragerMedNPC(npc);
                         break;
                     }
                     Objekt? objekt = _spilStyrer.HentNærliggendeObjekt();
