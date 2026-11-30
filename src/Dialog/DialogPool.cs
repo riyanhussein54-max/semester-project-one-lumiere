@@ -8,6 +8,7 @@ public static class DialogPool
             lysforureningReduktion: 0,
             låsOpLokationer: [LokationType.NørreGade],
             løsesVedSamtale: true
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -55,7 +56,7 @@ public static class DialogPool
             lysforureningReduktion: 15,
             påkrævetObjekt: ObjektType.LysdæmperKontakt,
             låsOpLokationer: [LokationType.Kontor, LokationType.Elgiganten],
-            fagbeskrivelse: ""
+            fagbeskrivelse: "Høj lysstyrke (lux) kan overstimulere børns hjerner og påvirke koncentrationen."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -99,6 +100,7 @@ public static class DialogPool
             lysforureningReduktion: 15,
             påkrævetGenstand: GenstandType.Elpære,
             låsOpLokationer: [LokationType.VesterGade]
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -140,6 +142,7 @@ public static class DialogPool
             lysforureningReduktion: 15,
             påkrævetObjekt: ObjektType.LuciusLampe,
             låsOpLokationer: [LokationType.ØsterGade]
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -178,6 +181,7 @@ public static class DialogPool
             beskrivelse: "Aktiver blålysfilter på Riyans telefon",
             lysforureningReduktion: 0,
             opgavePremie: GenstandPool.Telefon
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> test = new()
@@ -217,6 +221,7 @@ public static class DialogPool
             beskrivelse: "",
             lysforureningReduktion: 0,
             påkrævetObjekt: ObjektType.Lygtepæl
+            fagbeskrivelse: "d."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()

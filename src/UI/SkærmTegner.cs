@@ -50,28 +50,30 @@ public class SkærmTegner
         string lokation = spilStyrer.NuværendeLokation.Navn;
         string tid = spilStyrer.NuværendeTid.ToString();
 
-        bool AktivOpgave = spilStyrer.NuværendeOpgave != null;
-
-        string fagTekst = spilStyrer.NuværendeOpgave?.FagTekst ?? "";
-        string[] fagLinjer = OpdelTekst(fagTekst, 28, 4);
+        string fagTekst = spilStyrer.NuværendeOpgave?.Fagbeskrivelse ?? "";
+        bool aktivOpgave = !string.IsNullOrWhiteSpace(fagTekst);
+        
+        string[] fagLinjer = fagTekst.Chunk(28).Select(c => new string(c)).ToArray();
+        string FåLinje(int i) => (i >= 0 && i < fagLinjer.Length) ? fagLinjer[i] : "";
         
         TegnStatusTop();
-        Console.WriteLine(AktivOpgave? "  ┌────────── [Fagboks] ──────────┐" : "");
+        Console.WriteLine(aktivOpgave ? "  ┌────────── [Fagboks] ──────────┐" : "");
         Console.Write(FormaterStatusLinje("Tid", tid));
-        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[1],-28} │" : "");
+        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(0),-28} │" : "");
         Console.Write(FormaterStatusLinje("Lysforurening", lys));
-        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[2],-28} │" : "");
+        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(1),-28} │" : "");
         Console.Write(FormaterStatusLinje("Lokation", lokation));
-        Console.WriteLine(AktivOpgave? $"  │ {fagLinjer[3],-28} │" : "");
+        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(2),-28} │" : "");
         Console.Write(FormaterStatusLinje("Opgave", opgaveNavn));
-        Console.WriteLine("");
+        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(3),-28} │" : "");
+
+        string fagBund = aktivOpgave ? "  └──────────────────────────────┘" : "";
 
         if (_visControls)
         {
-            Console.WriteLine(AktivOpgave ? "  └──────────────────────────────┘" : "");
             Console.WriteLine(
                 $"""
-                ├──────────────────────────────────────────────────┤
+                ├──────────────────────────────────────────────────┤{fagBund}
                 │ [WASD] Bevæg   [M] Minimap   [H] Hjælp           │
                 └──────────────────────────────────────────────────┘
                 """
@@ -79,8 +81,7 @@ public class SkærmTegner
         }
         else
         {
-            Console.WriteLine("└──────────────────────────────────────────────────┘");
-            Console.WriteLine(AktivOpgave ? "  └──────────────────────────────┘" : "");
+            Console.WriteLine($"└──────────────────────────────────────────────────┘{fagBund}");
         }
     }
 
