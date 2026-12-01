@@ -29,7 +29,11 @@ public class SkærmTegner
             Console.WriteLine();
             TegnBeskedBoks($"Du lagde {spilStyrer.SenestOpsamletGenstand.Navn.ToLower()} i rygsækken.");
         }
-
+        if (spilStyrer.SenestModtagetGenstand != null)
+        {
+            Console.WriteLine();
+            TegnBeskedBoks($"Du har modtaget {spilStyrer.SenestModtagetGenstand.Navn.ToLower()} fra Riyan.");
+        }
         if (spilStyrer.SenesteInteraktionsBesked != null)
         {
             Console.WriteLine();
@@ -58,10 +62,10 @@ public class SkærmTegner
 
         string fagTekst = spilStyrer.NuværendeOpgave?.Fagbeskrivelse ?? "";
         bool aktivOpgave = spilStyrer.NuværendeOpgave != null;
-        
+
         string[] fagLinjer = fagTekst.Chunk(28).Select(c => new string(c)).ToArray();
         string FåLinje(int i) => (i >= 0 && i < fagLinjer.Length) ? fagLinjer[i] : "";
-        
+
         TegnStatusTop();
         Console.WriteLine(aktivOpgave ? "  ┌────────── [Fagboks] ──────────┐" : "");
         Console.Write(FormaterStatusLinje("Tid", tid));

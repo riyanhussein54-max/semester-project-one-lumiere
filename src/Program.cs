@@ -49,7 +49,7 @@ public class Program
                     NPC? npc = _spilStyrer.HentNærliggendeNPC();
                     if (npc != null)
                     {
-                        _spiller.ModTagGenstandFraNpc(npc);
+                        _spilStyrer.ModtagGenstandFraNpc(npc);
                         if (npc?.Begivenhed != null)
                         {
                             Replik[] replikker = npc.Begivenhed.HentAktuelDialog(_spilStyrer);
