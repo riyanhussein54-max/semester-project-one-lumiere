@@ -44,7 +44,6 @@ public class Program
 
             switch (tast)
             {
-                case ConsoleKey.E:
                 case ConsoleKey.Enter:
                     NPC? npc = _spilStyrer.HentNærliggendeNPC();
                     if (npc != null)
@@ -82,20 +81,14 @@ public class Program
                 case ConsoleKey.LeftArrow:
                     _spilStyrer.BevægSpiller(Retning.Vest);
                     break;
-                case ConsoleKey.R:
-                    SkærmTegner.SkiftMenuSynlighed();
-                    break;
                 case ConsoleKey.H:
                     KommandoMenu.VisMenu();
-                    Console.ReadKey(true);
                     break;
                 case ConsoleKey.I:
                     RygsækMenu.VisMenu(_spiller);
-                    Console.ReadKey(true);
                     break;
                 case ConsoleKey.O:
                     OpgaveMenu.VisMenu(_spilStyrer);
-                    Console.ReadKey(true);
                     break;
                 case ConsoleKey.Q:
                 case ConsoleKey.Escape:
@@ -106,7 +99,6 @@ public class Program
                     break;
                 case ConsoleKey.M:
                     KortMenu.VisMenu(_spilStyrer, _verden);
-                    Console.ReadKey(true);
                     break;
                 default:
                     Console.WriteLine("Ukendt tast");

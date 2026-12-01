@@ -6,7 +6,7 @@ public static class DialogPool
             titel: "Introduktion",
             beskrivelse: "Få redegørende information fra Ivana",
             lysforureningReduktion: 0,
-            låsOpLokationer: [LokationType.NørreGade],
+            låsOpLokationer: [LokationType.NørreGade, LokationType.ZehrasHjem],
             løsesVedSamtale: true,
             fagbeskrivelse: "d."
         );
@@ -15,29 +15,30 @@ public static class DialogPool
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("*tager cigaret ude af munden* Godmorgen, mit navn er Ivana.", Følelse.Neutral),
-                new Replik("Jeg er her for at hjælpe dig i gang med dit eventyr.", Følelse.KedAfDet),
+                new Replik("*tager cigaretten ud af munden*", Følelse.ØjneLukket),
+                new Replik("Godmorgen, mit navn er Ivana.", Følelse.Glad),
+                new Replik("Jeg er her for at hjælpe dig i gang med dit eventyr.", Følelse.Neutral),
                 new Replik("Som du ved er vores by præget af lysforurening.", Følelse.Overrasket),
-                new Replik("Jeg beder dig nu om at hjælpe 5 personer, som er mest udsat for lysforurening.", Følelse.KedAfDet),
-                new Replik("Tryk [M] for at åbne minimappet. Den kan hjælpe dig med at finde rundt i byen.", Følelse.Neutral),
-                new Replik("Tryk [E] eller [Enter] for at interagerer med NPC og store objekter på jorden. Den kommer du til at gøre meget brug af på dit eventyr.", Følelse.Overrasket),
+                new Replik("Jeg beder dig nu om at hjælpe 5 personer, som er mest udsat for lysforurening.", Følelse.Neutral),
+                new Replik("Tryk [M] for at åbne minimappet. Det kan hjælpe dig med at finde rundt i byen.", Følelse.Frygt),
+                new Replik("Tryk [Enter] for at interagere med NPC og store objekter på jorden. Det kommer du til at gøre meget brug af på dit eventyr.", Følelse.Overrasket),
                 new Replik("Finder du en lille genstand på jorden, er det bedst at samle den op. Genstande kan bruges til at løse specifikke opgaver.", Følelse.Træt),
                 new Replik("Nogle rum kan være låste. For at tilgå disse, skal du løse en specifik opgave.", Følelse.Neutral),
-                new Replik("Hvis du bliver i tvivl om noget, kan du altid komme tilbage til mig. Så skal jeg nok gentage mig selv.", Følelse.KedAfDet),
+                new Replik("Hvis du bliver i tvivl om noget, kan du altid komme tilbage til mig. Så skal jeg nok gentage mig selv.", Følelse.Frygt),
                 new Replik("Ellers kan du trykke [H] for at tilgå din hjælpemenu.", Følelse.Overrasket),
-                new Replik("Byen har desparat brug for din hjælp.", Følelse.KedAfDet),
+                new Replik("Byen har desperat brug for din hjælp.", Følelse.Frygt),
                 new Replik("Du er den skarpeste ingeniør.", Følelse.Smirk),
-                new Replik("Held og lykke.", Følelse.Neutral),
+                new Replik("Held og lykke.", Følelse.Glad),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Tryk [M] for at åbne minimappet. Den kan hjælpe dig med at finde rundt i byen.", Følelse.Neutral),
-                new Replik("Tryk [E] eller [Enter] for at interagerer med NPC og objekter. Den kommer du til at gøre meget brug af på dit eventyr.", Følelse.Neutral),
-                new Replik("Finder du en genstand på jorden, er det bedst at samle den op. Genstande kan bruges til at løse specifikke opgaver.", Følelse.Neutral),
+                new Replik("Tryk [M] for at åbne minimappet. Det kan hjælpe dig med at finde rundt i byen.", Følelse.Frygt),
+                new Replik("Tryk [Enter] for at interagere med NPC og objekter. Det kommer du til at gøre meget brug af på dit eventyr.", Følelse.Overrasket),
+                new Replik("Finder du en genstand på jorden, er det bedst at samle den op. Genstande kan bruges til at løse specifikke opgaver.", Følelse.Træt),
                 new Replik("Nogle rum kan være låste. For at tilgå disse, skal du løse en specifik opgave.", Følelse.Neutral),
-                new Replik("Hvis du bliver i tvivl om noget, kan du altid komme tilbage til mig. Så skal jeg nok gentage mig selv.", Følelse.KedAfDet),
-                new Replik("Ellers kan du trykke [H] for at tilgå din hjælpemenu.", Følelse.KedAfDet),
-                new Replik("Held og lykke.", Følelse.Neutral),
+                new Replik("Hvis du bliver i tvivl om noget, kan du altid komme tilbage til mig. Så skal jeg nok gentage mig selv.", Følelse.Frygt),
+                new Replik("Ellers kan du trykke [H] for at tilgå din hjælpemenu.", Følelse.Overrasket),
+                new Replik("Held og lykke.", Følelse.Glad),
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -56,32 +57,32 @@ public static class DialogPool
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LysdæmperKontakt,
             låsOpLokationer: [LokationType.Kontor, LokationType.Elgiganten],
-            fagbeskrivelse: "Høj lysstyrke (lux) kan overstimulere børns hjerner og påvirke koncentrationen."
+            fagbeskrivelse: "Belysningsstyrke måles i lux. Jo højere lux, jo kraftigere lys. Skarp kunstig belysning kan give ubehag, sanseoverstimulering og koncentrationsbesvær hos følsomme børn, mens dæmpet belysning skaber roligere omgivelser."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Mit navn er Zehra.", Følelse.KedAfDet),
-                new Replik("Jeg er et 2-årig vidunderbarn, der er kognitivt begavet.", Følelse.KedAfDet),
-                new Replik("Lysstyrken på mit værelse er for højt, da der både er kunstigt lys tændt.", Følelse.KedAfDet),
-                new Replik("For at holde min hjerne skarp, skal lysstyrken i mit værelse sænkes.", Følelse.KedAfDet),
-                new Replik("Som du ved kan lysstyrke påvirke børns kognitive udvikling.", Følelse.KedAfDet),
-                new Replik("Dæmpet lys beroliger mig, især for børn på min alder, der hurtigt kan blive overvældet af for høj lysstyrke.", Følelse.KedAfDet),
-                new Replik("Vil du være sød at skrue ned for lysstyrken.", Følelse.KedAfDet)
+                new Replik("Mit navn er Zehra.", Følelse.Neutral),
+                new Replik("Jeg er et 2-årigt vidunderbarn, der er kognitivt begavet.", Følelse.Tåre),
+                new Replik("Lysstyrken på mit værelse er alt for høj, når både loftlyset og dagslyset er her.", Følelse.Frygt),
+                new Replik("Skarpt kunstigt lys overstimulerer min hjerne, så jeg ikke kan tænke klart.", Følelse.KedAfDet),
+                new Replik("Dæmpet belysning giver ro til nervesystemet, især for børn på min alder.", Følelse.Tåre),
+                new Replik("Vil du være sød at skrue ned for lysstyrken?", Følelse.Græder)
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Vil du være sød at skrue ned for lysstyrken.", Følelse.KedAfDet),
-                new Replik("Lysstyrken på mit værelse er for højt, da der både er kunstigt lys tændt.", Følelse.KedAfDet),
-                new Replik("Dæmpet lys beroliger mig, især for børn på min alder, der hurtigt kan blive overvældet af for høj lysstyrke.", Følelse.KedAfDet),
+                new Replik("Vil du være sød at skrue ned for lysstyrken?", Følelse.Tåre),
+                new Replik("Lysstyrken på mit værelse er alt for høj, når både loftlyset og dagslyset er her.", Følelse.KedAfDet),
+                new Replik("Skarpt kunstigt lys overstimulerer min hjerne, så jeg ikke kan tænke klart.", Følelse.Tåre),
+                new Replik("Dæmpet lys beroliger mig, især for børn på min alder, der hurtigt kan blive overvældet af for høj lysstyrke.", Følelse.Græder),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("TUSIND TAK DET VAR LIGE DET JEG HAVDE BRUG FOR!!!", Følelse.Glad),
-                new Replik("Ej periodddd.", Følelse.Glad),
-                new Replik("Og nu er der kun det gode naturlige lys fra vinduet tilbage.", Følelse.Glad),
+                new Replik("TUSIND TAK! Det var lige præcis det, jeg havde brug for!", Følelse.Glad),
+                new Replik("Ej periodddd.", Følelse.Overrasket),
+                new Replik("Nu er der kun det rolige, naturlige dagslys fra vinduet tilbage.", Følelse.Glad),
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -99,26 +100,26 @@ public static class DialogPool
             beskrivelse: "Hjælp Muhsin med at skifte sin elpære",
             lysforureningReduktion: 20,
             påkrævetGenstand: GenstandType.Elpære,
-            låsOpLokationer: [LokationType.VesterGade],
-            fagbeskrivelse: "d."
+            låsOpLokationer: [LokationType.VesterGade, LokationType.LuciusHjem, LokationType.ParkingsPlads],
+            fagbeskrivelse: "For svagt lys og dårlig farvegengivelse (CRI) på kontoret sænker energien og arbejdsglæden. Forskning viser, at lav belysningskvalitet øger stress og udmattelse, mens dagslyslignende lys styrker trivsel, døgnrytme og hjernens signalstoffer."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Mit navn er Muhsin.", Følelse.Overrasket),
-                new Replik("Jeg er en stresset kontorarbejder.", Følelse.KedAfDet),
-                new Replik("Det her fucking lorte lokale er så dårligt belyset!!", Følelse.MegetSur),
-                new Replik("Jeg bliver helt deprimeteret at sidde herinde.", Følelse.KedAfDet),
-                new Replik("Jeg tror at lysgengivelsen på min nuværende elpære er ringe.", Følelse.KedAfDet),
-                new Replik("Jeg ku' virkelig godt trænge til en ny...", Følelse.Træt),
-                new Replik("Gad vide hvor man kan finde en ny elpære fra?", Følelse.Træt),
+                new Replik("Mit navn er Muhsin.", Følelse.Neutral),
+                new Replik("Jeg er en stresset kontorarbejder.", Følelse.Frygt),
+                new Replik("Det her fucking lortelokale er så elendigt belyst!", Følelse.MegetSur),
+                new Replik("Jeg bliver helt deprimeret af at sidde herinde hele dagen.", Følelse.KedAfDet),
+                new Replik("Farvegengivelsen på min nuværende elpære er helt elendig.", Følelse.Neutral),
+                new Replik("Jeg ku' virkelig godt trænge til en ny elpære...", Følelse.Træt),
+                new Replik("Gad vide hvor man kan skaffe en ny elpære?", Følelse.Frygt),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
                 new Replik("Jeg har stadig brug for en ny elpære...", Følelse.Træt),
-                new Replik("Måske har de en i Elgiganten?", Følelse.KedAfDet),
+                new Replik("Måske har de en i Elgiganten?", Følelse.Frygt),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
@@ -141,29 +142,29 @@ public static class DialogPool
             beskrivelse: "Tænd lampen inde på Lucius værelse",
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LuciusLampe,
-            låsOpLokationer: [LokationType.ØsterGade],
-            fagbeskrivelse: "d."
+            låsOpLokationer: [LokationType.ØsterGade, LokationType.IvanasHjem],
+            fagbeskrivelse: "Synssansen bruger øjens nervesystem til at danne billeder og registrere lys, som styrer kroppens døgnrytme, hvilket er en biologisk proces for søvn, hormoner og appetit. Dagslys regulerer søvnhormonet melatonin, mens skærmlyset kan forstyrre processen, hvilket kan nedsætte helbredet og sindet."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Hey mit navn er Lucius.", Følelse.KedAfDet),
-                new Replik("De fleste kalder mig for lord never-ending-name-ton.", Følelse.KedAfDet),
-                new Replik("Jeg prøver at lave mine lektier, men jeg kan virkelig ikke koncentrere mig.", Følelse.KedAfDet),
-                new Replik("Men fuck det, back to businesses.", Følelse.KedAfDet),
-                new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Sur),
-                new Replik("Kan du hjælpe mig?", Følelse.Sur),
+                new Replik("Hey mit navn er Lucius.", Følelse.Neutral),
+                new Replik("De fleste kalder mig bare Lord Never-Ending-Name-Ton.", Følelse.Smirk),
+                new Replik("Men fuck det, back to businesses.", Følelse.Neutral),
+                new Replik("Jeg prøver at lave mine lektier, men jeg kan virkelig ikke koncentrere mig.", Følelse.Svimmel),
+                new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Frygt),
+                new Replik("Kan du hjælpe mig?", Følelse.Forvirret),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Sur),
-                new Replik("Kan du hjælpe mig?", Følelse.Sur),
+                new Replik("Jeg tror at det har noget med lyset at gøre.", Følelse.Svimmel),
+                new Replik("Kan du hjælpe mig?", Følelse.Forvirret),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Tak bro!", Følelse.Glad),
+                new Replik("Tak bro, det var det jeg havde brug for!", Følelse.Glad),
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -180,33 +181,32 @@ public static class DialogPool
             titel: "Telefonen",
             beskrivelse: "Aktiver blålysfilter på Riyans telefon",
             lysforureningReduktion: 20,
-            låsOpLokationer: [LokationType.SønderGade, LokationType.HaraldNyborg, LokationType.ParkingsPlads],
+            låsOpLokationer: [LokationType.SønderGade, LokationType.HaraldNyborg, LokationType.Park],
             påkrævetGenstand: GenstandType.Telefon,
             kræverAktiveretGenstand: true,
             opgavePremie: GenstandPool.Telefon,
-            fagbeskrivelse: "d."
+            fagbeskrivelse: "Skærme udsender kortbølget blåt lys, som hjernen forveksler med dagslys. Om aftenen bremser det søvnhormonet melatonin og gør det sværere at falde i søvn. Et blålysfilter dæmper det blå spektrum og skåner både døgnrytmen og øjnene."
         );
 
         Dictionary<DialogTilstand, Replik[]> test = new()
         {
             [DialogTilstand.FørOpgave] =
             [
-                new Replik("Hvad laver du i mit hjem??", Følelse.KedAfDet),
-                new Replik("Ahh, du er ingeniøren min mormor Ivana har sendt.", Følelse.Sur),
-                new Replik("Hun sagde at du skulle hjælpe mig med min telefon afhængighed.", Følelse.Sur),
-                new Replik("Men jeg gider ikke at give min telefon væk!", Følelse.Sur),
-                new Replik("Min mormor siger at min telefon gør at jeg ikke kan sove, men det jeg IKKE!", Følelse.Sur),
-                new Replik("Min mormor siger også at jeg ikke kan koncentrere mig, da jeg kigger for meget på min telefon.", Følelse.Sur),
-                new Replik("JEG HAR IKKE BRUG FOR HJÆLP!", Følelse.Sur),
+                new Replik("Hvad laver du inde på mit værelse?!", Følelse.Overrasket),
+                new Replik("Ahh... du er ingeniøren, som min mormor Ivana har sendt.", Følelse.Neutral),
+                new Replik("Hun tror, jeg er afhængig af min telefon, og at du skal 'fikse' det.", Følelse.Træt),
+                new Replik("Glem det, jeg gider ikke at aflevere min telefon!", Følelse.Irriteret),
+                new Replik("Mormor påstår, at skærmen ødelægger min søvn og min koncentration, men jeg har fuldstændig styr på det!", Følelse.Sur),
+                new Replik("Jeg har IKKE BRUG FOR HJÆLP!!!", Følelse.MegetSur),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Eugh du skal hjælpe mig med min telefon...", Følelse.Sur),
-                new Replik("Men bare lad mig være!", Følelse.Sur),
+                new Replik("Argh, skal du stadig pille ved min telefon?!", Følelse.Sur),
+                new Replik("Bare lad mig VÆRE!!!", Følelse.MegetSur),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Oooo I like that.", Følelse.Sur),
+                new Replik("Okay, vent... det er faktisk ret behageligt for øjnene det her.", Følelse.Glad),
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =
             [
@@ -224,7 +224,7 @@ public static class DialogPool
             beskrivelse: "Ødelæg lygtepælen, så Adam kan se stjernerne igen",
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.Lygtepæl,
-            fagbeskrivelse: "d."
+            fagbeskrivelse: "Udsyn til stjernehimlen skaber ærefrygt, der dæmper fokus på egne bekymringer. Forskning viser, at kontakt med nattehimlen styrker mental trivsel og sænker kroppens stress- og inflammationsmarkører."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
@@ -232,22 +232,19 @@ public static class DialogPool
             [DialogTilstand.FørOpgave] =
             [
                 new Replik("Hey, jeg hedder Adam.", Følelse.Neutral),
-                new Replik("Jeg døjer med stress og imsomnia, og jeg kan ikke sove!", Følelse.KedAfDet),
-
-                new Replik("Det ville være rart at kunne se stjernehimlen, da det beroliger mig", Følelse.KedAfDet),
-                new Replik("Men den fucking gadelampe, irriterer mig.", Følelse.Sur),
-                new Replik("JEG KAN IKKE SE STJERNERNE!!! JEG BLIVER FUCKING OVERSTIMULERET", Følelse.MegetSur),
-
-                new Replik("Kan du hjælpe mig?", Følelse.KedAfDet),
+                new Replik("Jeg døjer med stress og søvnløshed, jeg kan simpelthen ikke finde ro om natten...", Følelse.Frygt),
+                new Replik("Normalt beroliger det mig at kigge op på stjernehimlen, men den fucking gadelampe blænder alt ud!", Følelse.Irriteret),
+                new Replik("Jeg kan slet ikke se stjernerne! Det gør mig helt overstimuleret.", Følelse.Sur),
+                new Replik("Kan du ikke hjælpe mig med at få slukket det lys?", Følelse.Frygt),
             ],
             [DialogTilstand.OpgaveAktiv] =
             [
-                new Replik("Det ville være rart at kunne se stjernehimlen, da det beroliger mig", Følelse.KedAfDet),
-                new Replik("Men den fucking gadelampe, irriterer mig.", Følelse.KedAfDet),
+                new Replik("Den gadelampe ødelægger hele nattehimlen for mig...", Følelse.KedAfDet),
+                new Replik("Få den smadret, så jeg kan få ro i hovedet!", Følelse.Neutral),
             ],
             [DialogTilstand.OpgaveFuldført] =
             [
-                new Replik("Det er da meget fedt det der, tak!", Følelse.Glad),
+                new Replik("Hold da op, se stjernerne nu... det giver en helt anden ro. Tak!", Følelse.Glad),
                 new Replik("Vi ses bro!", Følelse.Glad)
             ],
             [DialogTilstand.EnAndenPersonsOpgaveErAktiv] =

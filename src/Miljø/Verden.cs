@@ -30,10 +30,14 @@ public class Verden
         _lokationer[LokationType.VesterGade].ErLåst = true;
         _lokationer[LokationType.ØsterGade].ErLåst = true;
         _lokationer[LokationType.SønderGade].ErLåst = true;
+        _lokationer[LokationType.ZehrasHjem].ErLåst = true;
         _lokationer[LokationType.Kontor].ErLåst = true;
         _lokationer[LokationType.Elgiganten].ErLåst = true;
         _lokationer[LokationType.HaraldNyborg].ErLåst = true;
+        _lokationer[LokationType.LuciusHjem].ErLåst = true;
+        _lokationer[LokationType.IvanasHjem].ErLåst = true;
         _lokationer[LokationType.ParkingsPlads].ErLåst = true;
+        _lokationer[LokationType.Park].ErLåst = true;
     }
 
     /// <summary>

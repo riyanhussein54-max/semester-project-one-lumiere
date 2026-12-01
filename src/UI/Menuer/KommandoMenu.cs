@@ -7,17 +7,25 @@ public static class KommandoMenu
             $"""
             ┌──────────────────── [Hjælp] ────────────────────┐ ┌─── [Symboler] ───┐
             │ WASD, Piletaster ______________ Bevæg spilleren │ │ & = Dig          │
-            │ E, Enter ____________________ Interager med NPC │ │ # = Indgang      │
+            │ Enter _______________________________ Interager │ │ # = Indgang      │
             │ M ________________________________ Åben minimap │ │ ¤ = Genstand     │
             │ I _________________________________ Åben rygsæk │ │ % = Objekt       │
             │ O ________________________________ Åben opgaver │ │ @ = NPC          │
             │ H _____________________________ Åben hjælpemenu │ └──────────────────┘
-            │ R _____________________________ Skjul hjælpebar │
-            │ Q, Esc _________________________ Forlad spillet │
+            │ Esc, Q _________________________ Afslut spillet │
             ├─────────────────────────────────────────────────┤
-            │ Tryk på en valgfri knap for at fortsætte...     │
+            │ [Esc] Tilbage                                   │
             └─────────────────────────────────────────────────┘
             """
         );
+
+        while (true)
+        {
+            ConsoleKey tast = Console.ReadKey(true).Key;
+            if (tast == ConsoleKey.Escape || tast == ConsoleKey.H)
+            {
+                return;
+            }
+        }
     }
 }

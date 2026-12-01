@@ -23,7 +23,13 @@ public class Objekt
     public NPCType OpgaveGiver { get; }
     public GenstandType? PåkrævetGenstand { get; }
 
-    public string Navn => Type.ToString();
+    public string Navn => Type switch
+    {
+        ObjektType.LysdæmperKontakt => "Lysdæmper Kontakt",
+        ObjektType.LuciusLampe => "Lucius' Lampe",
+        ObjektType.Lygtepæl => "Lygtepæl",
+        _ => throw new NotImplementedException(),
+    };
 
     public void MarkerSomBrugt() => ErBrugt = true;
 }

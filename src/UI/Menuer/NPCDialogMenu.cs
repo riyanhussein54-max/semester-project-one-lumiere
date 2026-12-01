@@ -61,24 +61,29 @@ public static class NPCDialogMenu
     {
         return følelse switch
         {
+            Følelse.Neutral => (
+                "   ,     ,   ",
+                "   o     o   ",
+                "    ─────    "
+            ),
             Følelse.Glad => (
                 "   ^     ^   ",
                 "   o     o   ",
                 "   └─────┘   "
-            ),
-            Følelse.Neutral => (
-                "             ",
-                "   o     o   ",
-                "    ─────    "
             ),
             Følelse.Smirk => (
                 "             ",
                 "   —     o   ",
                 "    ─────┘   "
             ),
-            Følelse.KedAfDet => (
+            Følelse.Frygt => (
                 "   ,     ,   ",
                 "   o     o   ",
+                "   ┌─────┐   "
+            ),
+            Følelse.KedAfDet => (
+                "   ,     ,   ",
+                "   o,    o   ",
                 "   ┌─────┐   "
             ),
             Følelse.Tåre => (
@@ -98,7 +103,7 @@ public static class NPCDialogMenu
             ),
             Følelse.MegetSur => (
                 @"   \     /   ",
-                "   o     o   ",
+                "   0     0   ",
                 "   ┌─────┐   "
             ),
             Følelse.Overrasket => (
@@ -106,10 +111,30 @@ public static class NPCDialogMenu
                 "   O     O   ",
                 "    ┌───┐    "
             ),
+            Følelse.Forvirret => (
+                "   ,     ,   ",
+                "   ?     ?   ",
+                "    ─────    "
+            ),
+            Følelse.Svimmel => (
+                "   ,     ,   ",
+                "   @     @   ",
+                "    ─────    "
+            ),
             Følelse.Træt => (
                 "             ",
                 "   —     —   ",
                 "    ─────    "
+            ),
+            Følelse.Irriteret => (
+                "             ",
+                "   —     —   ",
+                "    ┌───┐    "
+            ),
+            Følelse.ØjneLukket => (
+                "   ,     ,   ",
+                "   —     —   ",
+                "   ┌─────┐   "
             ),
             _ => (
                 "             ",

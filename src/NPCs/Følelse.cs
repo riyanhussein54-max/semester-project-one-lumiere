@@ -12,5 +12,10 @@ public enum Følelse
     Sur,
     MegetSur,
     Overrasket,
-    Træt
+    Træt,
+    Irriteret,
+    ØjneLukket,
+    Frygt,
+    Forvirret,
+    Svimmel
 }

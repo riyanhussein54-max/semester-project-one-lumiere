@@ -31,9 +31,9 @@ public class Genstand
     public void Aktiver() => ErAktiveret = true;
 
     public Genstand Kopier() => new Genstand(
-        Type,
-        Position.række,
-        Position.søjle,
+        type: Type,
+        række: Position.række,
+        søjle: Position.søjle,
         Beskrivelse
     );
 }

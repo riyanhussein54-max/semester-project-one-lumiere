@@ -2,7 +2,12 @@ public class NPC
 {
     private NPCType _person;
 
-    public NPC(NPCType person, int række, int søjle, Begivenhed? begivenhed = null, Genstand? genstand = null)
+    public NPC(
+        NPCType person,
+        int række,
+        int søjle,
+        Begivenhed? begivenhed = null,
+        Genstand? genstand = null)
     {
         _person = person;
         Position = (række, søjle);

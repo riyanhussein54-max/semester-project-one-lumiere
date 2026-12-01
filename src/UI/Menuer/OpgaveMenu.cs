@@ -9,9 +9,6 @@ public static class OpgaveMenu
 
         int maxLength = 49;
 
-        string opgaveTitel = spilStyrer.NuværendeOpgave?.Titel ?? "";
-        string formattedTitle = opgaveTitel.PadLeft((maxLength + opgaveTitel.Length) / 2).PadRight(maxLength);
-
         string opgaveBeskrivelse = spilStyrer.NuværendeOpgave?.Beskrivelse ?? "Ingen aktuelle opgaver.";
         string formattedBeskrivelse = opgaveBeskrivelse.PadLeft((maxLength + opgaveBeskrivelse.Length) / 2).PadRight(maxLength);
 
@@ -19,13 +16,21 @@ public static class OpgaveMenu
             $"""
             ┌──────────────────── [Opgave] ───────────────────┐
             │                                                 │
-            │{formattedTitle}│
             │{formattedBeskrivelse}│
             │                                                 │
             ├─────────────────────────────────────────────────┤
-            │ Tryk på en valgfri knap for at fortsætte...     │
+            │ [Esc] Tilbage                                   │
             └─────────────────────────────────────────────────┘
             """
         );
+
+        while (true)
+        {
+            ConsoleKey tast = Console.ReadKey(true).Key;
+            if (tast == ConsoleKey.Escape || tast == ConsoleKey.O)
+            {
+                return;
+            }
+        }
     }
 }

@@ -4,6 +4,7 @@ public static class KortMenu
     public static void VisMenu(SpilStyrer spilStyrer, Verden verden)
     {
         Console.Clear();
+
         LokationType?[,] kortLayout =
         {
             { null,   null,                      null,                        LokationType.Kontor,     null,                    null },
@@ -17,6 +18,9 @@ public static class KortMenu
         int søjler = kortLayout.GetLength(1);
         const string tomBoks = "                 ";
         const ConsoleColor aktivFarve = ConsoleColor.Green;
+
+        Console.Write("Du er her: ");
+        Color.WriteLine($"■ {FormaterLokationsNavn(spilStyrer.NuværendeLokation.Type)}", aktivFarve);
 
         for (int i = 0; i < rækker; i++)
         {
@@ -111,9 +115,15 @@ public static class KortMenu
             }
         }
 
-        Console.Write("\nDu er her: ");
-        Color.WriteLine($"■ {FormaterLokationsNavn(spilStyrer.NuværendeLokation.Type)}", aktivFarve);
-        Console.WriteLine("Tryk på en valgfri tast for at vende tilbage...");
+        Console.WriteLine("\n[Esc] Tilbage   ");
+        while (true)
+        {
+            ConsoleKey tast = Console.ReadKey(true).Key;
+            if (tast == ConsoleKey.Escape || tast == ConsoleKey.M)
+            {
+                return;
+            }
+        }
     }
 
     private static string FormaterLokationsNavn(LokationType type) => type switch

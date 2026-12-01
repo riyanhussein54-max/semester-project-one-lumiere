@@ -155,7 +155,6 @@ public static class RygsækMenu
                         valgtGenstandIndex = (valgtGenstandIndex + 1) % genstande.Count;
                         break;
                     case ConsoleKey.Enter:
-                    case ConsoleKey.E:
                         iHandlingsMenu = true;
                         valgtHandlingIndex = 0;
                         break;
@@ -177,10 +176,10 @@ public static class RygsækMenu
                         valgtHandlingIndex = (valgtHandlingIndex + 1) % handlinger.Count;
                         break;
                     case ConsoleKey.Escape:
+                    case ConsoleKey.I:
                         iHandlingsMenu = false;
                         break;
                     case ConsoleKey.Enter:
-                    case ConsoleKey.E:
                         string valgtHandling = handlinger[valgtHandlingIndex];
                         if (valgtHandling == "Annuler")
                         {

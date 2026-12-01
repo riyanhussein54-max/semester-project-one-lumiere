@@ -3,10 +3,6 @@
 /// </summary>
 public class SkærmTegner
 {
-    private static bool _visControls = true;
-
-    public static void SkiftMenuSynlighed() => _visControls = !_visControls;
-
     /// <summary>
     /// Opdaterer og tegner hele spilskærmen baseret på spillets aktuelle tilstand
     /// </summary>
@@ -18,28 +14,26 @@ public class SkærmTegner
         Console.WriteLine();
         TegnKoordinatSystem(spilStyrer.NuværendeLokation.Gitter, spilStyrer);
         NPC? npc = spilStyrer.HentNærliggendeNPC();
-        if (npc?.Begivenhed != null)
-        {
-            Console.WriteLine();
-            TegnBeskedBoks("Tryk på [E] eller [Enter] for at interagere");
-        }
 
         if (spilStyrer.SenestOpsamletGenstand != null)
         {
             Console.WriteLine();
             TegnBeskedBoks($"Du lagde {spilStyrer.SenestOpsamletGenstand.Navn.ToLower()} i rygsækken.");
+            return;
         }
 
         if (spilStyrer.SenesteInteraktionsBesked != null)
         {
             Console.WriteLine();
             TegnBeskedBoks(spilStyrer.SenesteInteraktionsBesked);
+            return;
         }
 
         if (spilStyrer.LåstDørLokation != null)
         {
             Console.WriteLine();
             TegnBeskedBoks($"Indgangen til {spilStyrer.LåstDørLokation.Navn} er låst.");
+            return;
         }
 
         if (spilStyrer.SenestOplåsteLokationer.Count > 0)
@@ -47,6 +41,14 @@ public class SkærmTegner
             Console.WriteLine();
             string navne = string.Join(", ", spilStyrer.SenestOplåsteLokationer.Select(lokation => lokation.Navn));
             TegnBeskedBoks($"Du låste op for: {navne}!");
+            return; // Lappe løsning for at undgå at fejlen med at flere besked bokse spawner på en gang
+        }
+
+        if (npc?.Begivenhed != null)
+        {
+            Console.WriteLine();
+            TegnBeskedBoks("Tryk på [Enter] for at interagere");
+            return;
         }
     }
 
@@ -57,38 +59,94 @@ public class SkærmTegner
         string tid = spilStyrer.NuværendeTid.ToString();
 
         string fagTekst = spilStyrer.NuværendeOpgave?.Fagbeskrivelse ?? "";
-        bool aktivOpgave = spilStyrer.NuværendeOpgave != null;
-        
-        string[] fagLinjer = fagTekst.Chunk(28).Select(c => new string(c)).ToArray();
-        string FåLinje(int i) => (i >= 0 && i < fagLinjer.Length) ? fagLinjer[i] : "";
-        
+        bool aktivOpgave = spilStyrer.NuværendeOpgave != null && !string.IsNullOrWhiteSpace(fagTekst);
+
+        const int fagTekstBredde = 46; // Indre tekstbredde i fagboksen
+        const int fagIndreBredde = fagTekstBredde + 2; // 48 tegn (1 mellemrum i hver side)
+        List<string> fagLinjer = OpdelTekstILinjer(fagTekst, fagTekstBredde);
+        string FåFagLinje(int i) => (i >= 0 && i < fagLinjer.Count) ? fagLinjer[i] : "";
+
+        string fagTitel = " [Fagboks] ";
+        int venstreStreg = (fagIndreBredde - fagTitel.Length) / 2;
+        int højreStreg = fagIndreBredde - fagTitel.Length - venstreStreg;
+        string fagTop = aktivOpgave
+            ? $"  ┌{new string('─', venstreStreg)}{fagTitel}{new string('─', højreStreg)}┐"
+            : "";
+        string fagBund = aktivOpgave
+            ? $"  └{new string('─', fagIndreBredde)}┘"
+            : "";
+
+        List<string> venstreLinjer =
+        [
+            FormaterStatusLinje("Tidspunkt", tid),
+            FormaterStatusLinje("Lysforurening", lys),
+            FormaterStatusLinje("Lokation", lokation),
+            FormaterStatusLinje("Opgave", opgaveNavn),
+        ];
+
+        venstreLinjer.Add("├──────────────────────────────────────────────────┤");
+        venstreLinjer.Add("│ [WASD] Bevæg   [M] Minimap   [H] Hjælp           │");
+        venstreLinjer.Add("└──────────────────────────────────────────────────┘");
+
         TegnStatusTop();
-        Console.WriteLine(aktivOpgave ? "  ┌────────── [Fagboks] ──────────┐" : "");
-        Console.Write(FormaterStatusLinje("Tid", tid));
-        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(0),-28} │" : "");
-        Console.Write(FormaterStatusLinje("Lysforurening", lys));
-        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(1),-28} │" : "");
-        Console.Write(FormaterStatusLinje("Lokation", lokation));
-        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(2),-28} │" : "");
-        Console.Write(FormaterStatusLinje("Opgave", opgaveNavn));
-        Console.WriteLine(aktivOpgave ? $"  │ {FåLinje(3),-28} │" : "");
+        Console.WriteLine(fagTop);
 
-        string fagBund = aktivOpgave ? "  └──────────────────────────────┘" : "";
+        const int antalFagTekstLinjer = 9;
+        int totalRækker = aktivOpgave
+            ? Math.Max(venstreLinjer.Count, antalFagTekstLinjer + 1)
+            : venstreLinjer.Count;
 
-        if (_visControls)
+        string tomVenstre = new string(' ', 52);
+
+        for (int i = 0; i < totalRækker; i++)
         {
-            Console.WriteLine(
-                $"""
-                ├──────────────────────────────────────────────────┤{fagBund}
-                │ [WASD] Bevæg   [M] Minimap   [H] Hjælp           │
-                └──────────────────────────────────────────────────┘
-                """
-            );
+            string venstre = i < venstreLinjer.Count ? venstreLinjer[i] : tomVenstre;
+            Console.Write(venstre);
+
+            if (aktivOpgave)
+            {
+                if (i < antalFagTekstLinjer)
+                {
+                    Console.Write($"  │ {FåFagLinje(i),-fagTekstBredde} │");
+                }
+                else if (i == antalFagTekstLinjer)
+                {
+                    Console.Write(fagBund);
+                }
+            }
+
+            Console.WriteLine();
         }
-        else
+    }
+
+    private static List<string> OpdelTekstILinjer(string tekst, int maxBredde)
+    {
+        List<string> linjer = new();
+        if (string.IsNullOrWhiteSpace(tekst))
         {
-            Console.WriteLine($"└──────────────────────────────────────────────────┘{fagBund}");
+            return linjer;
         }
+
+        string[] ord = tekst.Split(' ');
+        string nuværendeLinje = "";
+
+        for (int i = 0; i < ord.Length; i++)
+        {
+            string etOrd = ord[i];
+            if ((nuværendeLinje + etOrd).Length > maxBredde)
+            {
+                linjer.Add(nuværendeLinje.TrimEnd());
+                nuværendeLinje = "";
+            }
+            nuværendeLinje += etOrd + " ";
+        }
+
+        if (!string.IsNullOrWhiteSpace(nuværendeLinje))
+        {
+            linjer.Add(nuværendeLinje.TrimEnd());
+        }
+
+        return linjer;
     }
 
     /// <summary>
@@ -106,18 +164,11 @@ public class SkærmTegner
 
     private static void TegnStatusTop()
     {
-        if (BrugerOpretter.Brugertilstand == Brugertilstand.Dev)
-        {
-            Console.Write("┌──────────────────── [");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("Status");
-            Console.ResetColor();
-            Console.Write("] ────────────────────┐");
-        }
-        else
-        {
-            Console.Write("┌──────────────────── [Status] ────────────────────┐");
-        }
+        Console.Write("┌──────────────────── [");
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("Status");
+        Console.ResetColor();
+        Console.Write("] ────────────────────┐");
     }
 
     private static void TegnKoordinatSystem(FeltType[,] gitterRamme, SpilStyrer spilStyrer)
@@ -211,8 +262,8 @@ public class SkærmTegner
             string markør0 = valgtIndex == 0 ? ">" : " ";
             string markør1 = valgtIndex == 1 ? ">" : " ";
 
-            string linje0 = $" {markør0}  {objekt.HandlingsTekst}".PadRight(højreBredde);
-            string linje1 = $" {markør1}  Annuller".PadRight(højreBredde);
+            string linje0 = $" {markør0} {objekt.HandlingsTekst}".PadRight(højreBredde);
+            string linje1 = $" {markør1} Annuller".PadRight(højreBredde);
 
             Console.WriteLine($"┌{venstreStreg}┬{højreStreg}┐");
             Console.WriteLine($"│ {objekt.Navn.PadRight(venstreBredde - 1)}│{linje0}│");
@@ -231,7 +282,6 @@ public class SkærmTegner
                     valgtIndex = 1;
                     break;
                 case ConsoleKey.Enter:
-                case ConsoleKey.E:
                     return valgtIndex == 0;
                 case ConsoleKey.Escape:
                     return false;
