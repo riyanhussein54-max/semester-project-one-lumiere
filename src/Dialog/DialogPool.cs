@@ -143,7 +143,7 @@ public static class DialogPool
             lysforureningReduktion: 20,
             påkrævetObjekt: ObjektType.LuciusLampe,
             låsOpLokationer: [LokationType.ØsterGade, LokationType.IvanasHjem],
-            fagbeskrivelse: "Synssansen bruger øjens nervesystem til at danne billeder og registrere lys, som styrer kroppens døgnrytme, hvilket er en biologisk proces for søvn, hormoner og appetit. Dagslys regulerer søvnhormonet melatonin, mens skærmlyset kan forstyrre processen, hvilket kan nedsætte helbredet og sindet."
+            fagbeskrivelse: "Mangelfuldt funktionslys og dårlig farvegengivelse (Ra) ved skrivebordet gør det svært at fastholde koncentrationen. Øjets synssans bruger lyset til at styre døgnrytmen og melatonin, så det rette direkte lys og gode Ra-indeks mindsker trætheden og holder sindet skarpt under lektielæsningen."
         );
 
         Dictionary<DialogTilstand, Replik[]> dialog = new()
