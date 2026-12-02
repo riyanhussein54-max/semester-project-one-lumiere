@@ -38,12 +38,5 @@ public class Spiller
 
     public void InteragerMedNPC(NPC npc) { }
     public bool LøsOpgave() => true;
-    public void ModTagGenstandFraNpc(NPC npc)
-    {
-        if (npc.Genstand != null)
-        {
-            SamlGenstand(npc.Genstand);
-            npc.FjerneGenstand();
-        }
-    }
+
 }

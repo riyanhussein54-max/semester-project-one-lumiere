@@ -26,7 +26,7 @@ public class SpilStyrer
     public Opgave? NuværendeOpgave { get; private set; }
     public TidspunktPåDagen NuværendeTid { get; private set; } = TidspunktPåDagen.Morgen;
     public string? SenesteInteraktionsBesked { get; set; }
-
+    public Genstand? SenestModtagetGenstand { get; private set; }
     public void BevægSpiller(Retning retning)
     {
         SenestOpsamletGenstand = null;
@@ -288,6 +288,15 @@ public class SpilStyrer
             default:
                 NuværendeTid = TidspunktPåDagen.Morgen;
                 break;
+        }
+    }
+    public void ModtagGenstandFraNpc(NPC npc)
+    {
+        if (npc.Genstand != null)
+        {
+            Spiller.SamlGenstand(npc.Genstand);
+            SenestModtagetGenstand = npc.Genstand;
+            npc.FjerneGenstand();
         }
     }
 }

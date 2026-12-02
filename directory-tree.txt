@@ -1,10 +1,10 @@
 Project:
 - Title: Lumiére
-- Development Age: 27 days, 11 hours
+- Development Age: 33 days, 20 hours
 
 Codebase Size:
-- C# Files: 34
-- Lines of Code: 2,192
+- C# Files: 38
+- Lines of Code: 2,607
 
 src/
 ├── Begivenheder/
@@ -31,7 +31,7 @@ src/
 │   ├── Lokation.cs
 │   ├── LokationType.cs
 │   ├── Retning.cs
-│   ├── Tidscyklus.cs
+│   ├── TidspunktPåDagen.cs
 │   └── Verden.cs
 ├── NPCs/
 │   ├── Følelse.cs
@@ -44,7 +44,12 @@ src/
 │   └── Spiller.cs
 ├── UI/
 │   ├── AfslutSpilMenu.cs
-│   ├── MenuTegner.cs
+│   ├── Menuer/
+│   │   ├── KommandoMenu.cs
+│   │   ├── KortMenu.cs
+│   │   ├── NPCDialogMenu.cs
+│   │   ├── OpgaveMenu.cs
+│   │   └── RygsækMenu.cs
 │   ├── SkærmTegner.cs
 │   └── SpilIntroduktion.cs
 └── Værktøjer/

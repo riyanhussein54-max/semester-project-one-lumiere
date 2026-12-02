@@ -4,7 +4,8 @@ public static class NPCPool
         person: NPCType.Ivana,
         række: 3,
         søjle: 5,
-        begivenhed: DialogPool.OpretBegivenhedIvana()
+        begivenhed: DialogPool.OpretBegivenhedIvana(),
+            genstand: GenstandPool.Telefon
     );
 
     public static readonly NPC Zehra = new(
@@ -32,8 +33,7 @@ public static class NPCPool
         person: NPCType.Riyan,
         række: 3,
         søjle: 4,
-        begivenhed: DialogPool.OpretBegivenhedRiyan(),
-            genstand: GenstandPool.Telefon
+        begivenhed: DialogPool.OpretBegivenhedRiyan()
     );
 
     public static readonly NPC Adam = new NPC(

@@ -22,6 +22,13 @@ public class SkærmTegner
             return;
         }
 
+        if (spilStyrer.SenestModtagetGenstand != null)
+        {
+            Console.WriteLine();
+            TegnBeskedBoks($"Du har modtaget {spilStyrer.SenestModtagetGenstand.Navn.ToLower()} fra {npc?.Navn}");
+            return;
+        }
+
         if (spilStyrer.SenesteInteraktionsBesked != null)
         {
             Console.WriteLine();
@@ -59,6 +66,7 @@ public class SkærmTegner
         string tid = spilStyrer.NuværendeTid.ToString();
 
         string fagTekst = spilStyrer.NuværendeOpgave?.Fagbeskrivelse ?? "";
+
         bool aktivOpgave = spilStyrer.NuværendeOpgave != null && !string.IsNullOrWhiteSpace(fagTekst);
 
         const int fagTekstBredde = 46; // Indre tekstbredde i fagboksen
