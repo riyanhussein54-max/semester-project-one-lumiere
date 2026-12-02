@@ -27,9 +27,11 @@ public class SpilStyrer
     public TidspunktPåDagen NuværendeTid { get; private set; } = TidspunktPåDagen.Morgen;
     public string? SenesteInteraktionsBesked { get; set; }
     public Genstand? SenestModtagetGenstand { get; private set; }
+
     public void BevægSpiller(Retning retning)
     {
         SenestOpsamletGenstand = null;
+        SenestModtagetGenstand = null;
         LåstDørLokation = null;
         SenestOplåsteLokationer.Clear();
 

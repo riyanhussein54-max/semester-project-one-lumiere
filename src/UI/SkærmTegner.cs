@@ -18,7 +18,7 @@ public class SkærmTegner
         if (spilStyrer.SenestOpsamletGenstand != null)
         {
             Console.WriteLine();
-            TegnBeskedBoks($"Du lagde {spilStyrer.SenestOpsamletGenstand.Navn.ToLower()} i rygsækken.");
+            TegnBeskedBoks($"Du lagde {spilStyrer.SenestOpsamletGenstand.Navn.ToLower()} i rygsækken");
             return;
         }
 
@@ -39,7 +39,7 @@ public class SkærmTegner
         if (spilStyrer.LåstDørLokation != null)
         {
             Console.WriteLine();
-            TegnBeskedBoks($"Indgangen til {spilStyrer.LåstDørLokation.Navn} er låst.");
+            TegnBeskedBoks($"Indgangen til {spilStyrer.LåstDørLokation.Navn} er låst");
             return;
         }
 
@@ -74,12 +74,6 @@ public class SkærmTegner
         List<string> fagLinjer = OpdelTekstILinjer(fagTekst, fagTekstBredde);
         string FåFagLinje(int i) => (i >= 0 && i < fagLinjer.Count) ? fagLinjer[i] : "";
 
-        string fagTitel = " [Fagboks] ";
-        int venstreStreg = (fagIndreBredde - fagTitel.Length) / 2;
-        int højreStreg = fagIndreBredde - fagTitel.Length - venstreStreg;
-        string fagTop = aktivOpgave
-            ? $"  ┌{new string('─', venstreStreg)}{fagTitel}{new string('─', højreStreg)}┐"
-            : "";
         string fagBund = aktivOpgave
             ? $"  └{new string('─', fagIndreBredde)}┘"
             : "";
@@ -87,17 +81,21 @@ public class SkærmTegner
         List<string> venstreLinjer =
         [
             FormaterStatusLinje("Tidspunkt", tid),
-            FormaterStatusLinje("Lysforurening", lys),
-            FormaterStatusLinje("Lokation", lokation),
-            FormaterStatusLinje("Opgave", opgaveNavn),
-        ];
+                    FormaterStatusLinje("Lysforurening", lys),
+                    FormaterStatusLinje("Lokation", lokation),
+                    FormaterStatusLinje("Opgave", opgaveNavn),
+                ];
 
         venstreLinjer.Add("├──────────────────────────────────────────────────┤");
         venstreLinjer.Add("│ [WASD] Bevæg   [M] Minimap   [H] Hjælp           │");
         venstreLinjer.Add("└──────────────────────────────────────────────────┘");
 
         TegnStatusTop();
-        Console.WriteLine(fagTop);
+        if (aktivOpgave)
+        {
+            TegnFagTop(fagIndreBredde);
+        }
+        Console.WriteLine();
 
         const int antalFagTekstLinjer = 9;
         int totalRækker = aktivOpgave
@@ -177,6 +175,20 @@ public class SkærmTegner
         Console.Write("Status");
         Console.ResetColor();
         Console.Write("] ────────────────────┐");
+    }
+
+    private static void TegnFagTop(int fagIndreBredde)
+    {
+        string titel = "Fagligt Info";
+        string rammeTitel = $" [{titel}] ";
+        int venstreStreg = (fagIndreBredde - rammeTitel.Length) / 2;
+        int højreStreg = fagIndreBredde - rammeTitel.Length - venstreStreg;
+
+        Console.Write($"  ┌{new string('─', venstreStreg)} [");
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.Write(titel);
+        Console.ResetColor();
+        Console.Write($"] {new string('─', højreStreg)}┐");
     }
 
     private static void TegnKoordinatSystem(FeltType[,] gitterRamme, SpilStyrer spilStyrer)
